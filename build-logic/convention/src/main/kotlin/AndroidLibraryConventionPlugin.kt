@@ -74,14 +74,14 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 productFlavors {
                     create("dev") {
                         dimension = "env"
-                        // 开发环境地址跟生产环境的地址暂时一样
-                        buildConfigField("String", "BASE_URL", "\"https://mall.dusksnow.top/app/\"")
+                        // 本地 nopCommerce 后端地址（通过 adb reverse 映射到宿主 localhost:59580）
+                        buildConfigField("String", "BASE_URL", "\"http://localhost:59580/app/\"")
 //                        buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8001/app/\"")
                         buildConfigField("Boolean", "DEBUG", "true")
                     }
                     create("prod") {
                         dimension = "env"
-                        buildConfigField("String", "BASE_URL", "\"https://mall.dusksnow.top/app/\"")
+                        buildConfigField("String", "BASE_URL", "\"http://localhost:59580/app/\"")
                         buildConfigField("Boolean", "DEBUG", "false")
                     }
                 }

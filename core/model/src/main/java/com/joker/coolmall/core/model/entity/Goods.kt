@@ -1,6 +1,7 @@
 package com.joker.coolmall.core.model.entity
 
 import kotlinx.serialization.Serializable
+import com.joker.coolmall.core.model.common.DecimalTolerantIntSerializer
 
 /**
  * 商品模型
@@ -60,6 +61,7 @@ data class Goods(
     /**
      * 价格
      */
+    @Serializable(with = DecimalTolerantIntSerializer::class)
     val price: Int = 0,
 
     /**
