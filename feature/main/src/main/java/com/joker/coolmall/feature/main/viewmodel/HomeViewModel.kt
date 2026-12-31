@@ -101,20 +101,24 @@ class HomeViewModel @Inject constructor(
             _loadMoreState.value = LoadMoreState.Loading
         }
 
+        // 本地调试：使用 POST /app/goods/info/page 提供的商品列表初始化首页
         ResultHandler.handleResult(
             showToast = false,
             scope = viewModelScope,
-            flow = pageRepository.getHomeData().asResult(),
+            flow = goodsRepository.getGoodsPage(
+                GoodsSearchRequest(page = 1, size = super.pageSize)
+            ).asResult(),
             onSuccess = { response ->
-                _pageData.value = response.data ?: Home()
+                val goodsList = response.data?.list ?: emptyList()
+                _pageData.value = Home(goods = goodsList)
                 _isRefreshing.value = false
 
                 // 使用首页数据中的商品初始化列表
-                _listData.value = response.data?.goods ?: emptyList()
+                _listData.value = goodsList
 
                 // 更新上拉加载状态
                 _loadMoreState.value =
-                    if (response.data?.goods?.isNotEmpty() == true) LoadMoreState.PullToLoad
+                    if (goodsList.isNotEmpty()) LoadMoreState.PullToLoad
                     else LoadMoreState.NoMore
 
                 if (isFirstLoading) {
